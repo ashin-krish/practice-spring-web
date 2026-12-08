@@ -1,10 +1,7 @@
 package com.example.jparelation.entity;
 
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.*;
 
 @Entity
 public class Student {
@@ -26,7 +23,7 @@ public class Student {
         return name;
     }
 
-    @OneToOne(mappedBy = "student")
+    @OneToOne(mappedBy = "student",cascade = CascadeType.ALL)
     private Profile profile;
 
     public void setName(String name) {
@@ -39,5 +36,13 @@ public class Student {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public void setProfile(Profile profile) {
+        this.profile = profile;
+    }
+
+    public Profile getProfile() {
+        return profile;
     }
 }
