@@ -26,9 +26,8 @@ public class Student {
         return name;
     }
 
-    @OneToOne
-    @JoinColumn(name = "profile_id")
-    private Profile profile
+    @OneToOne(mappedBy = "student")
+    private Profile profile;
 
     public void setName(String name) {
         this.name = name;
