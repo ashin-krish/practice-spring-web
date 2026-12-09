@@ -1,6 +1,7 @@
 package com.example.jparelation.controller;
 
 
+import com.example.jparelation.entity.Department;
 import com.example.jparelation.entity.Employee;
 import com.example.jparelation.service.EmpService;
 import org.springframework.http.ResponseEntity;
@@ -22,11 +23,11 @@ public class EmpController
     }
 
     @PostMapping
-    public ResponseEntity<Employee> registerEmp(@RequestBody Employee employee)
+    public ResponseEntity<Department> registerEmp(@RequestBody Department department)
     {
-        empService.registerEmp(employee);
+        Department savedDept =  empService.registerDept(department);
 
-        return ResponseEntity.ok(employee);
+        return ResponseEntity.ok(savedDept);
     }
 
 }

@@ -3,7 +3,6 @@ package com.example.jparelation.service;
 import com.example.jparelation.entity.Department;
 import com.example.jparelation.entity.Employee;
 import com.example.jparelation.repo.DeptRepo;
-import com.example.jparelation.repo.EmpRepo;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -18,7 +17,7 @@ public class EmpService
       this.deptRepo=deptRepo;
   }
 
-  public Department registerEmp(Department department)
+  public Department registerDept   (Department department)
   {
 
       List<Employee> employees = department.getEmployees();
@@ -28,7 +27,9 @@ public class EmpService
         employee.setDepartment(department);
       }
 
+        deptRepo.save(department);
 
+      return department;
 
   }
 
