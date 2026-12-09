@@ -1,4 +1,7 @@
 package com.example.jparelation.repo;
 
-public interface EmpRepo {
+import com.example.jparelation.entity.Employee;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface EmpRepo extends JpaRepository<Employee,Long> {
 }
