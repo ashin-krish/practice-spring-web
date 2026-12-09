@@ -39,7 +39,7 @@ public class Department {
         this.location = location;
     }
 
-    @OneToMany(mappedBy = "department")
+    @OneToMany(mappedBy = "department",cascade = CascadeType.ALL)
     private List<Employee> employees;
 
     public List<Employee> getEmployees() {
