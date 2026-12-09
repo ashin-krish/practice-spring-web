@@ -2,7 +2,6 @@ package com.example.jparelation.controller;
 
 
 import com.example.jparelation.entity.Department;
-import com.example.jparelation.entity.Employee;
 import com.example.jparelation.service.EmpService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
