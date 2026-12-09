@@ -14,6 +14,30 @@ public class Company {
     @Id
     private Long id;
 
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public List<Emp> getEmployees() {
+        return employees;
+    }
+
+    public void setEmployees(List<Emp> employees) {
+        this.employees = employees;
+    }
+
     public void setId(Long id) {
         this.id = id;
     }
@@ -25,8 +49,7 @@ public class Company {
     String name;
     String location;
 
-    @OneToMany
-    @JoinColumn(name = "emp_id")
+    @OneToMany(mappedBy = "company")
     @JsonBackReference
-    private List<Employee> employees;
+    private List<Emp> employees;
 }
