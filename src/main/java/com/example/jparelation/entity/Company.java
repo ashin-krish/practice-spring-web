@@ -2,16 +2,15 @@ package com.example.jparelation.entity;
 
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToMany;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import jakarta.persistence.*;
 
 import java.util.List;
 
 @Entity
 public class Company {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     public String getName() {
@@ -49,7 +48,7 @@ public class Company {
     String name;
     String location;
 
-    @OneToMany(mappedBy = "company")
-    @JsonBackReference
+    @OneToMany(mappedBy = "company",cascade = CascadeType.ALL)
+    @JsonManagedReference
     private List<Emp> employees;
 }
