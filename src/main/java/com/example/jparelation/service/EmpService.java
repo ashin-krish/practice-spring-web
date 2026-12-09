@@ -15,15 +15,13 @@ public class EmpService
       this.empRepo=empRepo;
   }
 
-  public Employee registerEmp(Employee employee)
+  public Department registerEmp(Department department)
   {
-      Department department = employee.getDepartment();
 
-      employee.setDepartment(department);
 
-      empRepo.save(employee);
 
-      return employee;
+
+
   }
 
 }
