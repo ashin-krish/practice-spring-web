@@ -22,7 +22,7 @@ public class Courses {
     String courseName;
     String duration;
 
-    @ManyToMany(mappedBy = "courses")
+    @ManyToMany(mappedBy = "courses",cascade = CascadeType.ALL)
     private List<Student> students;
 
 
