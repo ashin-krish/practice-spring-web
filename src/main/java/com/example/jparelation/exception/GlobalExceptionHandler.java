@@ -11,23 +11,23 @@ import java.time.LocalDateTime;
 @RestControllerAdvice
 public class GlobalExceptionHandler
 {
-    @ExceptionHandler
-    public ResponseEntity<ErrorResponse> handleStudentNotFoundException()
+    @ExceptionHandler(StudentNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleStudentNotFoundException(StudentNotFoundException e)
     {
-        ErrorResponse errorResponse = new ErrorResponse(" Student Does not Found ",404, LocalDateTime.now());
+        ErrorResponse errorResponse = new ErrorResponse(e.getMessage(),404, LocalDateTime.now());
 
         return ResponseEntity
                 .status(HttpStatus.NOT_FOUND)
                 .body(errorResponse);
     }
 
-    @ExceptionHandler
-    public ResponseEntity<ErrorResponse> handleEmailAlreadyExistException()
+    @ExceptionHandler(EmailAlreadyExistException.class)
+    public ResponseEntity<ErrorResponse> handleEmailAlreadyExistException(EmailAlreadyExistException e)
     {
-        ErrorResponse errorResponse = new ErrorResponse(" Email Already Exist ",400,LocalDateTime.now());
+        ErrorResponse errorResponse = new ErrorResponse(e.getMessage(),409,LocalDateTime.now());
 
         return ResponseEntity
-                .status(HttpStatus.BAD_REQUEST)
+                .status(HttpStatus.CONFLICT)
                 .body(errorResponse);
     }
 
