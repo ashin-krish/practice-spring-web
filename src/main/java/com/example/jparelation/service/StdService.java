@@ -1,5 +1,6 @@
 package com.example.jparelation.service;
 
+import com.example.jparelation.entity.Student;
 import com.example.jparelation.repo.StdRepo;
 import org.springframework.stereotype.Service;
 
@@ -15,6 +16,9 @@ public class StdService
     }
 
 
-    p
+    public Student regStd(Student student)
+    {
+        Student existingStudent = stdRepo.fin
+    }
 
 }
