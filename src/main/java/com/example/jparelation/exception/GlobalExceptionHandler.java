@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 public class GlobalExceptionHandler
 {
     @ExceptionHandler
-    public ResponseEntity<ErrorResponse> handleStudentNotFoundException(StudentNotFoundException e)
+    public ResponseEntity<ErrorResponse> handleStudentNotFoundException()
     {
         ErrorResponse errorResponse = new ErrorResponse(" Student Does not Found ",404, LocalDateTime.now());
 
@@ -22,6 +22,9 @@ public class GlobalExceptionHandler
     }
 
     @ExceptionHandler
-    public ResponseEntity<ErrorResponse> handle
+    public ResponseEntity<ErrorResponse> handleEmailAlreadyExistException()
+    {
+
+    }
 
 }
