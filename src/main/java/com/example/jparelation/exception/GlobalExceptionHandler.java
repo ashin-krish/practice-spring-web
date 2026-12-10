@@ -1,16 +1,22 @@
 package com.example.jparelation.exception;
 
+import com.example.jparelation.dto.ErrorResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.time.LocalDateTime;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler
 {
     @ExceptionHandler
-    public ResponseEntity<String> handleStudentNotFoundException(StudentNotFoundException e)
+    public ResponseEntity<ErrorResponse> handleStudentNotFoundException(StudentNotFoundException e)
     {
-        return
+        ErrorResponse errorResponse = new ErrorResponse(" Student Does not Found ",404, LocalDateTime.now());
+
+
+
     }
 
 }
