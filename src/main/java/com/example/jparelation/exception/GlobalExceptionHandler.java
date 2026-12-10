@@ -24,7 +24,11 @@ public class GlobalExceptionHandler
     @ExceptionHandler
     public ResponseEntity<ErrorResponse> handleEmailAlreadyExistException()
     {
+        ErrorResponse errorResponse = new ErrorResponse(" Email Already Exist ",400,LocalDateTime.now());
 
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(errorResponse);
     }
 
 }
