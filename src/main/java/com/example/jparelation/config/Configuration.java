@@ -14,12 +14,14 @@ public class Configuration
     @Bean
     public SecurityFilterChain securityConfig(HttpSecurity security)
     {
-        return security.authorizeHttpRequests(auth -> auth.requestMatchers("/login").authenticated()
-                        .requestMatchers("/home").authenticated()
-                        .requestMatchers("/register"))
+        return security.authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/register").permitAll()
+                        .requestMatchers("/h2-console/**").permitAll()
+                        .anyRequest().authenticated())
                 .formLogin(form -> form.permitAll()
                         .defaultSuccessUrl("/home",true))
-
+                .csrf(csrf -> csrf.disable())
+                .headers(headers-> headers.frameOptions(frameOptionsConfig -> frameOptionsConfig.sameOrigin()))
                 .build();
     }
 

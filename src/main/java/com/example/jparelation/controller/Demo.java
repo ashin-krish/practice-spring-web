@@ -3,6 +3,7 @@ package com.example.jparelation.controller;
 import com.example.jparelation.config.Configuration;
 import com.example.jparelation.entity.AppUser;
 import com.example.jparelation.repo.AppUserRepo;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -22,7 +23,7 @@ public class Demo
                 this.configuration=configuration;
             }
 
-            PasswordEncoder passwordEncoder = configuration.getPasswordEncoder();
+            PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     @GetMapping("/home")
     public String getMessage()
