@@ -12,9 +12,11 @@ public class Configuration
     @Bean
     public SecurityFilterChain securityConfig(HttpSecurity security)
     {
-        return security.authorizeHttpRequests(auth -> auth.requestMatchers("/login").authenticated())
+        return security.authorizeHttpRequests(auth -> auth.requestMatchers("/login").authenticated()
+                        .requestMatchers("/home").authenticated())
                 .formLogin(form -> form.permitAll()
                         .defaultSuccessUrl("/home",true))
+
                 .build();
     }
 }
