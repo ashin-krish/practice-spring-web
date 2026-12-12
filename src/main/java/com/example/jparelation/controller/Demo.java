@@ -1,14 +1,44 @@
 package com.example.jparelation.controller;
 
+import com.example.jparelation.config.Configuration;
+import com.example.jparelation.entity.AppUser;
+import com.example.jparelation.repo.AppUserRepo;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class Demo
 {
+    AppUserRepo appUserRepo;
+            Configuration configuration;
+
+
+            Demo(AppUserRepo appUserRepo,Configuration configuration)
+            {
+                this.appUserRepo=appUserRepo;
+                this.configuration=configuration;
+            }
+
+            PasswordEncoder passwordEncoder = configuration.getPasswordEncoder();
+
     @GetMapping("/home")
     public String getMessage()
     {
         return "welcome to home";
     }
+
+    @PostMapping("/register")
+    public AppUser appUser(@RequestBody AppUser appUser)
+    {
+        appUser.setPassword(passwordEncoder.encode(appUser.getPassword()));
+        appUserRepo.save(appUser);
+
+        return appUser;
+
+    }
+
+
 }
