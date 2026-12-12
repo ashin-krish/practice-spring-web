@@ -3,6 +3,7 @@ package com.example.jparelation.controller;
 import com.example.jparelation.config.Configuration;
 import com.example.jparelation.entity.AppUser;
 import com.example.jparelation.repo.AppUserRepo;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -52,6 +53,18 @@ public class Demo
     }
 
     @GetMapping("session-create")
-    public
+    public String createSession(HttpSession httpSession)
+    {
+        httpSession.setAttribute("username","ashin");
+
+        return "Session Created";
+    }
+
+    @GetMapping("get-session")
+    public String getSession(HttpSession session)
+    {
+        return (String) session.getAttribute("username");
+    }
+
 
 }
