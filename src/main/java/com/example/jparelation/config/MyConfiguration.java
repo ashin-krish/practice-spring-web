@@ -1,5 +1,6 @@
 package com.example.jparelation.config;
 
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -34,7 +35,17 @@ public class MyConfiguration
                         .anyRequest().authenticated())
                  .headers(headers -> headers.frameOptions(frame->
                          frame.sameOrigin()))
-                .build();
+                 .formLogin(form -> form.loginProcessingUrl("/login")
+                         .successHandler((request, response, authentication) -> {
+                             response.setStatus(HttpServletResponse.SC_OK);
+                             response.setContentType("application/json");
+                             response.getWriter().write(
+                                     "{\"message\":\"Login successful\"}"
+                             );
+
+                         })
+                         .defaultSuccessUrl("/home"))
+                 .build();
 
     }
 
