@@ -19,8 +19,8 @@ public class Task
         return id;
     }
 
-    String title;
-    String description;
+   private String title;
+   private String description;
 
     enum STATUS{
              PENDING,
@@ -34,7 +34,7 @@ LocalDateTime createdAt;
 
     @ManyToOne
     @JoinColumn(name = "user_id")
-    private User user;
+    private AppUser user;
 
     public String getTitle() {
         return title;
@@ -60,11 +60,11 @@ LocalDateTime createdAt;
         this.createdAt = createdAt;
     }
 
-    public User getUser() {
+    public AppUser getUser() {
         return user;
     }
 
-    public void setUser(User user) {
+    public void setUser(AppUser user) {
         this.user = user;
     }
 }

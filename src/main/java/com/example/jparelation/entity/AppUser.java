@@ -3,10 +3,11 @@ package com.example.jparelation.entity;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-public class User {
+public class AppUser {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -19,14 +20,14 @@ public class User {
         return id;
     }
 
-    String userName;
-    String password;
-    String role;
+   private String userName;
+   private String password;
+   private String role;
 
 
 
     @OneToMany(mappedBy = "user",cascade = CascadeType.PERSIST)
-    private List<Task> taskList;
+    private List<Task> taskList = new ArrayList<>();
 
     public String getUserName() {
         return userName;
