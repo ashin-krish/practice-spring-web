@@ -2,13 +2,13 @@ package com.example.jparelation.controller;
 
 
 import com.example.jparelation.dto.RegisterDto;
+import com.example.jparelation.dto.RegisterResponseDto;
 import com.example.jparelation.entity.AppUser;
 import com.example.jparelation.service.AppUserService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 public class AppUserController
@@ -21,11 +21,20 @@ public class AppUserController
      }
 
      @PostMapping("/reg")
-    public ResponseEntity<AppUser> registerStudent(@RequestBody RegisterDto registerDto)
+    public ResponseEntity<RegisterResponseDto> registerStudent(@RequestBody RegisterDto registerDto)
      {
-         AppUser appUser = appUserService.registerAppUser(registerDto);
+         RegisterResponseDto registeredUser = appUserService.registerAppUser(registerDto);
 
-         return ResponseEntity.ok(appUser);
+         return ResponseEntity.ok(registeredUser);
+
+     }
+
+     @GetMapping("/home")
+    public String home()
+     {
+         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+         return "Welcome : " + authentication.getName();
      }
 
 }
