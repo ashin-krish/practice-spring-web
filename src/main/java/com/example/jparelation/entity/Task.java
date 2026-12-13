@@ -1,5 +1,6 @@
 package com.example.jparelation.entity;
 
+import com.example.jparelation.enums.TaskStatus;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -22,12 +23,8 @@ public class Task
    private String title;
    private String description;
 
-    enum STATUS{
-             PENDING,
-            APPROVED,
-            REJECTED,
-            COMPLETED
-}
+   @Enumerated(EnumType.STRING)
+     private TaskStatus taskStatus;
 
 
 LocalDateTime createdAt;
@@ -66,5 +63,11 @@ LocalDateTime createdAt;
 
     public void setUser(AppUser user) {
         this.user = user;
+    }
+
+    @PrePersist
+    public void onCreate()
+    {
+        createdAt = LocalDateTime.now();
     }
 }
