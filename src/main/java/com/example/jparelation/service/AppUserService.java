@@ -2,6 +2,7 @@ package com.example.jparelation.service;
 
 
 import com.example.jparelation.dto.RegisterDto;
+import com.example.jparelation.dto.RegisterResponseDto;
 import com.example.jparelation.entity.AppUser;
 import com.example.jparelation.repo.AppUserRepo;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -21,7 +22,7 @@ public class AppUserService
         this.passwordEncoder = passwordEncoder;
     }
 
-    public RegisterDto registerAppUser(RegisterDto registerDto)
+    public RegisterResponseDto registerAppUser(RegisterDto registerDto)
     {
         Optional<AppUser> existingAppUser = appUserRepo.findAppUserByUserName(registerDto.getUserName());
 
@@ -35,10 +36,15 @@ public class AppUserService
         appUser.setPassword(passwordEncoder.encode(registerDto.getPassword()));
         appUser.setUserName(registerDto.getUserName());
         appUser.setRole(registerDto.getRole());
-
         appUserRepo.save(appUser);
 
-        return
+        RegisterResponseDto responseDto = new RegisterResponseDto();
+
+        responseDto.setId(appUser.getId());
+        responseDto.setUserName(appUser.getUserName());
+        responseDto.setRole(appUser.getRole());
+
+        return responseDto;
 
     }
 
