@@ -20,9 +20,10 @@ public class Configuration
                         .requestMatchers("/h2-console/**").permitAll()
                         .anyRequest().authenticated())
                 .formLogin(form -> form.permitAll()
-                        .defaultSuccessUrl("/home",true))
+                        .defaultSuccessUrl("/home", true))
                 .csrf(csrf -> csrf.disable())
-                .headers(headers-> headers.frameOptions(frameOptionsConfig -> frameOptionsConfig.sameOrigin()))
+                .headers(headers -> headers.frameOptions(frameOptionsConfig -> frameOptionsConfig.sameOrigin()))
+                .sessionManagement(session -> session.maximumSessions(1))
                 .build();
     }
 
