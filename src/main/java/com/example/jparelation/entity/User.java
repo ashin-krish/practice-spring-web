@@ -3,6 +3,8 @@ package com.example.jparelation.entity;
 
 import jakarta.persistence.*;
 
+import java.util.List;
+
 @Entity
 public class User {
     @Id
@@ -23,6 +25,6 @@ public class User {
 
 
 
-    @OneToMany
+    @OneToMany(mappedBy = "user",cascade = CascadeType.PERSIST)
     private List<Task> taskList;
 }
