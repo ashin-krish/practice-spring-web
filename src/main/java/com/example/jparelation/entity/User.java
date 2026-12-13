@@ -1,10 +1,7 @@
 package com.example.jparelation.entity;
 
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class User {
@@ -19,4 +16,13 @@ public class User {
     public Long getId() {
         return id;
     }
+
+    String userName;
+    String password;
+    String role;
+
+
+
+    @OneToMany
+    private List<Task> taskList;
 }
