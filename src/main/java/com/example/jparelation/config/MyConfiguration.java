@@ -27,7 +27,7 @@ public class MyConfiguration
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http)
     {
-         return   http.csrf(csrf -> csrf.disable())
+         return   http.csrf(csrf -> csrf.spa())
                  .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/reg").permitAll()
@@ -35,7 +35,9 @@ public class MyConfiguration
                         .anyRequest().authenticated())
                  .headers(headers -> headers.frameOptions(frame->
                          frame.sameOrigin()))
-                 .formLogin(form -> form.loginProcessingUrl("/login")
+                 .formLogin(form -> form
+                         .loginPage("")
+                         .loginProcessingUrl("/login")
                          .successHandler((request, response, authentication) -> {
                              response.setStatus(HttpServletResponse.SC_OK);
                              response.setContentType("application/json");
@@ -79,8 +81,6 @@ public class MyConfiguration
         source.registerCorsConfiguration("/**",corsConfiguration);
 
         return source;
-
-
     }
 
 
