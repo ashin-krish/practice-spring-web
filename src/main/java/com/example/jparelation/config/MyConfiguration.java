@@ -25,10 +25,13 @@ public class MyConfiguration
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity)
     {
         return httpSecurity.
-                authorizeHttpRequests(auth ->
+                csrf(csrf -> csrf.disable())
+                .authorizeHttpRequests(auth ->
                         auth.requestMatchers("/reg","/error").permitAll()
                                 .anyRequest().authenticated())
-                .formLogin(Customizer.withDefaults())
+                .formLogin(form ->
+                        form.defaultSuccessUrl("/home",true)
+                                .permitAll())
                 .build();
     }
 
