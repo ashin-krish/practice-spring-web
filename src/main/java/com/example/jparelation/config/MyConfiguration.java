@@ -46,7 +46,18 @@ public class MyConfiguration
                              );
 
                          })
-                         .defaultSuccessUrl("/home"))
+
+                         .failureHandler((request, response, exception) -> {
+                             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                             response.setContentType("application/json");
+
+                             response.getWriter().write(
+                                     "{\"message\":\"Invalid username or password\"}"
+                             );
+                         })
+
+                         .permitAll()
+                 )
                  .logout(logout ->
                          logout.logoutUrl("/logout")
                                  .invalidateHttpSession(true)
