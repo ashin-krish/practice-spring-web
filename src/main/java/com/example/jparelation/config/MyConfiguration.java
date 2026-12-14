@@ -39,12 +39,26 @@ public class MyConfiguration
                          .successHandler((request, response, authentication) -> {
                              response.setStatus(HttpServletResponse.SC_OK);
                              response.setContentType("application/json");
-                             response.getWriter().write(
+                 response.getWriter().write(
                                      "{\"message\":\"Login successful\"}"
                              );
 
                          })
                          .defaultSuccessUrl("/home"))
+                 .logout(logout ->
+                         logout.logoutUrl("/logout")
+                                 .invalidateHttpSession(true)
+                                 .clearAuthentication(true)
+                                 .deleteCookies("JSESSIONID")
+                                 .logoutSuccessHandler((request, response, authentication) -> {
+                                     response.setStatus(HttpServletResponse.SC_OK);
+                                     response.setContentType("application/json");
+                                     response.getWriter().write(
+                                             "{\"message\":\"Logout successful\"}"
+                                     );
+                                 })
+                 )
+
                  .build();
 
     }
