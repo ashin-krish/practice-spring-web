@@ -27,16 +27,16 @@ public class MyConfiguration
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http)
     {
-         return   http.csrf(csrf -> csrf.spa())
+         return   http.csrf(csrf -> csrf.spa()
+                         .ignoringRequestMatchers("/h2-console/**"))
                  .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/reg").permitAll()
+                        .requestMatchers("/reg","/csrf").permitAll()
                         .requestMatchers("/h2-console/**").permitAll()
                         .anyRequest().authenticated())
                  .headers(headers -> headers.frameOptions(frame->
                          frame.sameOrigin()))
                  .formLogin(form -> form
-                         .loginPage("")
                          .loginProcessingUrl("/login")
                          .successHandler((request, response, authentication) -> {
                              response.setStatus(HttpServletResponse.SC_OK);
