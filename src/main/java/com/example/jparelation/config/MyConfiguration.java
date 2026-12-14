@@ -26,7 +26,7 @@ public class MyConfiguration
     {
         return httpSecurity.
                 authorizeHttpRequests(auth ->
-                        auth.requestMatchers("/reg").permitAll()
+                        auth.requestMatchers("/reg","/error").permitAll()
                                 .anyRequest().authenticated())
                 .formLogin(Customizer.withDefaults())
                 .build();
