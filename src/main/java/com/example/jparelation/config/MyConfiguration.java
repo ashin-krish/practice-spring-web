@@ -1,14 +1,17 @@
 package com.example.jparelation.config;
 
 import com.example.jparelation.security.JwtAuthenticationSuccessHandler;
+import com.example.jparelation.security.jwtAuthenticationFilter;
 import com.example.jparelation.service.MyUserDetailService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
 @EnableWebSecurity
@@ -16,11 +19,13 @@ public class MyConfiguration
 {
     MyUserDetailService myUserDetailService;
     private final JwtAuthenticationSuccessHandler jwtAuthenticationSuccessHandler;
+    private final jwtAuthenticationFilter jwtAuthenticationFilter;
 
-    MyConfiguration(MyUserDetailService myUserDetailService,JwtAuthenticationSuccessHandler jwtAuthenticationSuccessHandler)
+    MyConfiguration(MyUserDetailService myUserDetailService,JwtAuthenticationSuccessHandler jwtAuthenticationSuccessHandler,jwtAuthenticationFilter jwtAuthenticationFilter)
     {
         this.myUserDetailService=myUserDetailService;
         this.jwtAuthenticationSuccessHandler=jwtAuthenticationSuccessHandler;
+        this.jwtAuthenticationFilter=jwtAuthenticationFilter;
     }
 
     @Bean
@@ -34,6 +39,9 @@ public class MyConfiguration
                 .formLogin(form ->
                        form.successHandler(jwtAuthenticationSuccessHandler).permitAll()
                 )
+                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
+                .sessionManagement(session ->
+                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .build();
     }
 
