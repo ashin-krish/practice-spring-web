@@ -1,6 +1,7 @@
 package com.example.jparelation.security;
 
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import org.springframework.stereotype.Service;
 
@@ -23,6 +24,20 @@ public class JwtService
                 .compact();
     }
 
-    private
+    private Claims extractAllClaims(String token)
+    {
+        return Jwts.parser()
+                .verifyWith(secretKey)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
+    }
+
+    public String extractUserName(String token)
+    {
+        return extractAllClaims(token).getSubject();
+    }
+
+    v
 
 }
