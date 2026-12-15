@@ -32,8 +32,8 @@ public class MyConfiguration
                         auth.requestMatchers("/reg","/error").permitAll()
                                 .anyRequest().authenticated())
                 .formLogin(form ->
-                        form.defaultSuccessUrl("/home",true)
-                                .permitAll())
+                       form.successHandler(jwtAuthenticationSuccessHandler).permitAll()
+                )
                 .build();
     }
 
