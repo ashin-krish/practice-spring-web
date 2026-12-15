@@ -38,6 +38,12 @@ public class JwtService
         return extractAllClaims(token).getSubject();
     }
 
-    v
+    public boolean isTokenValid(String token,String username)
+    {
+        String extractedUserName = extractUserName(token);
+
+        extractedUserName.equals(username);
+
+    }
 
 }
