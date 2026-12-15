@@ -34,7 +34,11 @@ public class jwtAuthenticationFilter extends OncePerRequestFilter {
         // 1. Extract JWT from cookie
         String token = null;
 
+
+
         Cookie[] cookies = request.getCookies();
+
+
 
         if (cookies != null) {
             for (Cookie cookie : cookies) {
@@ -45,6 +49,8 @@ public class jwtAuthenticationFilter extends OncePerRequestFilter {
                 }
             }
         }
+
+        System.out.println("JWT Token: " + token);
 
         // 2. If JWT is not present, continue the filter chain
         if (token == null) {
@@ -57,11 +63,15 @@ public class jwtAuthenticationFilter extends OncePerRequestFilter {
             // 3. Extract username from JWT
             String username = jwtService.extractUserName(token);
 
+            System.out.println("Username from JWT: " + username);
+
             // 4. Load user details
             UserDetails userDetails = userDetailsService.loadUserByUsername(username);
 
             // 5. Validate JWT
             if (jwtService.isTokenValid(token, userDetails.getUsername())) {
+
+                System.out.println("JWT is valid");
 
                 // 6. Create Authentication object
                 UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());

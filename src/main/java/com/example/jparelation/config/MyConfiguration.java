@@ -3,6 +3,7 @@ package com.example.jparelation.config;
 import com.example.jparelation.security.JwtAuthenticationSuccessHandler;
 import com.example.jparelation.security.jwtAuthenticationFilter;
 import com.example.jparelation.service.MyUserDetailService;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -34,7 +35,7 @@ public class MyConfiguration
         return httpSecurity.
                 csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth ->
-                        auth.requestMatchers("/reg","/error").permitAll()
+                        auth.requestMatchers("/reg","/error","/h2-console/**").permitAll()
                                 .anyRequest().authenticated())
                 .formLogin(form ->
                        form.successHandler(jwtAuthenticationSuccessHandler).permitAll()
@@ -42,6 +43,7 @@ public class MyConfiguration
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .headers(header -> header.frameOptions(frame->frame.disable()))
                 .build();
     }
 
@@ -51,4 +53,18 @@ public class MyConfiguration
         return new BCryptPasswordEncoder();
     }
 
+    @Bean
+    public FilterRegistrationBean<jwtAuthenticationFilter> jwtFilterRegistration(
+            jwtAuthenticationFilter filter) {
+
+        FilterRegistrationBean<jwtAuthenticationFilter> registration =
+                new FilterRegistrationBean<>(filter);
+
+        registration.setEnabled(false);
+
+        return registration;
+    }
+
 }
+
+
