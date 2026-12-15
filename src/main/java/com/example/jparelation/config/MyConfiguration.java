@@ -1,5 +1,6 @@
 package com.example.jparelation.config;
 
+import com.example.jparelation.security.JwtAuthenticationSuccessHandler;
 import com.example.jparelation.service.MyUserDetailService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -14,10 +15,12 @@ import org.springframework.security.web.SecurityFilterChain;
 public class MyConfiguration
 {
     MyUserDetailService myUserDetailService;
+    private final JwtAuthenticationSuccessHandler jwtAuthenticationSuccessHandler;
 
-    MyConfiguration(MyUserDetailService myUserDetailService)
+    MyConfiguration(MyUserDetailService myUserDetailService,JwtAuthenticationSuccessHandler jwtAuthenticationSuccessHandler)
     {
         this.myUserDetailService=myUserDetailService;
+        this.jwtAuthenticationSuccessHandler=jwtAuthenticationSuccessHandler;
     }
 
     @Bean
