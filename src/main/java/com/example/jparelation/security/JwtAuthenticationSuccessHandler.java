@@ -33,5 +33,6 @@ public class JwtAuthenticationSuccessHandler implements AuthenticationSuccessHan
         response.getWriter().write(
                 "{\"token\":\"" + token + "\"}"
         );
+        response.sendRedirect("/home");
     }
 }

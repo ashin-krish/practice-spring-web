@@ -1,9 +1,12 @@
 package com.example.jparelation.security;
 
+import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -16,44 +19,64 @@ import java.io.IOException;
 @Component
 public class jwtAuthenticationFilter extends OncePerRequestFilter {
 
-    UserDetailsService userDetailsService;
-    JwtService jwtService;
+    private final UserDetailsService userDetailsService;
+    private final JwtService jwtService;
 
-    jwtAuthenticationFilter(UserDetailsService userDetailsService,JwtService jwtService)
-    {
+    public jwtAuthenticationFilter(UserDetailsService userDetailsService, JwtService jwtService) {
 
-        this.userDetailsService=userDetailsService;
-        this.jwtService=jwtService;
-
+        this.userDetailsService = userDetailsService;
+        this.jwtService = jwtService;
     }
 
-
     @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException
-    {
-            String authHeader = request.getHeader("Authorization");
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
 
-        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+        // 1. Extract JWT from cookie
+        String token = null;
+
+        Cookie[] cookies = request.getCookies();
+
+        if (cookies != null) {
+            for (Cookie cookie : cookies) {
+
+                if (cookie.getName().equals("jwt")) {
+                    token = cookie.getValue();
+                    break;
+                }
+            }
+        }
+
+        // 2. If JWT is not present, continue the filter chain
+        if (token == null) {
             filterChain.doFilter(request, response);
             return;
         }
 
-        String token = authHeader.substring(7);
-        String userName = jwtService.extractUserName(token);
+        try {
 
-        UserDetails userDetails = userDetailsService.loadUserByUsername(userName);
+            // 3. Extract username from JWT
+            String username = jwtService.extractUserName(token);
 
-        if (jwtService.isTokenValid(token, userDetails.getUsername())) {
+            // 4. Load user details
+            UserDetails userDetails = userDetailsService.loadUserByUsername(username);
 
-            UsernamePasswordAuthenticationToken authentication =
-                    new UsernamePasswordAuthenticationToken(
-                            userDetails,
-                            null,
-                            userDetails.getAuthorities()
-                    );
+            // 5. Validate JWT
+            if (jwtService.isTokenValid(token, userDetails.getUsername())) {
 
-            SecurityContextHolder.getContext().setAuthentication(authentication);
+                // 6. Create Authentication object
+                UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
+
+                // 7. Store authentication in SecurityContext
+                SecurityContextHolder.getContext().setAuthentication(authentication);
+            }
+
+        } catch (JwtException | IllegalArgumentException e) {
+
+            SecurityContextHolder.clearContext();
+
         }
+
+        // 8. Continue filter chain
         filterChain.doFilter(request, response);
     }
 }
